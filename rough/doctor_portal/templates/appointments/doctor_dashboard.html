@@ -1,0 +1,21 @@
+{% extends "base.html" %} 
+{% block content %} 
+  <h1>Today's Appointments</h1> 
+  {% if appointments %} 
+    <ul> 
+      {% for appt in appointments %} 
+        <li> 
+          {{ appt.patient_name }} at {{ appt.time }} 
+          <form method="post" style="display:inline;"> 
+            {% csrf_token %} 
+            <input type="hidden" name="appointment_id" value="{{ appt.id }}"> 
+            <button type="submit" name="decision" value="ACCEPTED">Accept</button> 
+            <button type="submit" name="decision" value="CANCELLED">Cancel</button> 
+          </form> 
+        </li> 
+      {% endfor %} 
+    </ul> 
+  {% else %} 
+    <p>No appointments today.</p> 
+  {% endif %} 
+{% endblock %} 
